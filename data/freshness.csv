@@ -1,52 +1,52 @@
 Indicator Name,Source,Frequency,Status,Rows,Countries,Latest Period,Months Behind,Max Expected Lag (months),Message,Checked At (UTC)
-GDP growth (annual %),World Bank WDI,annual,OK,703,64,2025,,,,2026-11-29 23:01
-"Inflation, consumer prices (annual %)",World Bank WDI,annual,OK,702,64,2025,,,,2026-11-29 23:01
-Real interest rate (%),World Bank WDI,annual,OK,306,34,2025,,,,2026-11-29 23:01
-Lending interest rate (%),World Bank WDI,annual,OK,306,34,2025,,,,2026-11-29 23:01
-"Inflation, GDP deflator (annual %)",World Bank WDI,annual,OK,703,64,2025,,,,2026-11-29 23:01
-Exports of goods and services (% of GDP),World Bank WDI,annual,OK,693,64,2025,,,,2026-11-29 23:01
-Urban population (% of total),World Bank WDI,annual,OK,704,64,2025,,,,2026-11-29 23:01
-"Manufacturing, value added (annual % growth)",World Bank WDI,annual,OK,630,58,2025,,,,2026-11-29 23:01
-"Manufacturing, value added (% of GDP)",World Bank WDI,annual,OK,674,63,2025,,,,2026-11-29 23:01
-Gross capital formation (% of GDP),World Bank WDI,annual,OK,690,64,2025,,,,2026-11-29 23:01
-Domestic credit to private sector (% of GDP),World Bank WDI,annual,OK,628,63,2025,,,,2026-11-29 23:01
-"Logistics Performance Index, overall",World Bank WDI,annual,OK,185,63,2022,,,,2026-11-29 23:01
-Real GDP growth (IMF WEO),IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:01
-"Inflation, avg consumer prices (IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:01
-"Government gross debt (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:01
-"Current account balance (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:01
-Unemployment rate (IMF WEO),IMF WEO,annual,OK,804,49,2031,,,,2026-11-29 23:01
-"Building permits (m2 floor area, SA)",Eurostat,monthly,OK,1766,13,2026M09,2,5,,2026-11-29 23:01
-"Building permits, residential (m2 floor area, SA)",Eurostat,monthly,OK,1822,13,2026M10,1,5,,2026-11-29 23:01
-"Building permits, non-residential (m2 floor area, SA)",Eurostat,monthly,OK,1822,13,2026M10,1,5,,2026-11-29 23:01
-Construction production index,Eurostat,monthly,OK,2514,18,2026M10,1,4,,2026-11-29 23:01
-Construction confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:01
-Economic Sentiment Indicator (ESI),Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:01
-Industrial confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:01
-Consumer confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:01
-"Industrial production index (EU, SA)",Eurostat,monthly,OK,3524,25,2026M09,2,4,,2026-11-29 23:01
-"Unemployment rate (monthly, SA)",Eurostat,monthly,OK,3456,25,2026M10,1,4,,2026-11-29 23:01
-House price index,Eurostat,quarterly,OK,1075,24,2026M06,5,8,,2026-11-29 23:01
-Construction cost index (new residential),Eurostat,quarterly,OK,928,21,2026M09,2,7,,2026-11-29 23:01
-OECD Composite Leading Indicator (CLI),OECD,monthly,OK,2130,15,2026M10,1,3,,2026-11-29 23:01
-Business confidence indicator (OECD),OECD,monthly,OK,5034,36,2026M10,1,3,,2026-11-29 23:01
-Consumer confidence indicator (OECD),OECD,monthly,OK,4631,33,2026M10,1,3,,2026-11-29 23:01
-"US housing starts (thousand units, SAAR)",FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:01
-"US building permits (thousand units, SAAR)",FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:01
-"US construction spending (USD millions, SAAR)",FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:01
-US 10-year Treasury yield (%),FRED,monthly,OK,142,1,2026M10,1,2,,2026-11-29 23:01
-US PPI iron and steel (index 1982=100),FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:01
-Copper price (USD per tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:01
-Aluminium price (USD per tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:01
-Iron ore price (USD per dry tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:01
-Brent crude oil price (USD per barrel),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:01
-ECB main refinancing rate,ECB,monthly,OK,143,1,2026M11,0,1,,2026-11-29 23:01
-ISM Manufacturing PMI (US),DBnomics,monthly,STALE,68,1,2025M12,11,3,latest is 11 months old (expected <= 3),2026-11-29 23:01
-"CPI inflation, % YoY",World Bank GEM,monthly,OK,6961,51,2026M08,3,6,,2026-11-29 23:01
-Industrial Production Index,World Bank GEM,monthly,OK,6323,53,2026M07,4,6,,2026-11-29 23:01
-"Merchandise Exports (USD, NSA)",World Bank GEM,monthly,OK,7594,58,2026M07,4,6,,2026-11-29 23:01
-"Merchandise Imports (USD, NSA)",World Bank GEM,monthly,OK,7498,58,2026M07,4,6,,2026-11-29 23:01
-Retail Sales Volume Index (SA),World Bank GEM,monthly,OK,3038,22,2026M07,4,6,,2026-11-29 23:01
-Real Effective Exchange Rate Index,World Bank GEM,monthly,STALE,4780,50,2024M10,25,6,latest is 25 months old (expected <= 6),2026-11-29 23:01
-Terms of Trade Index,World Bank GEM,monthly,OK,4060,35,2026M07,4,6,,2026-11-29 23:01
-Total International Reserves (USD millions),World Bank GEM,monthly,OK,6897,58,2026M07,4,6,,2026-11-29 23:01
+GDP growth (annual %),World Bank WDI,annual,OK,703,64,2025,,,,2026-11-29 23:04
+"Inflation, consumer prices (annual %)",World Bank WDI,annual,OK,702,64,2025,,,,2026-11-29 23:04
+Real interest rate (%),World Bank WDI,annual,OK,306,34,2025,,,,2026-11-29 23:04
+Lending interest rate (%),World Bank WDI,annual,OK,306,34,2025,,,,2026-11-29 23:04
+"Inflation, GDP deflator (annual %)",World Bank WDI,annual,OK,703,64,2025,,,,2026-11-29 23:04
+Exports of goods and services (% of GDP),World Bank WDI,annual,OK,693,64,2025,,,,2026-11-29 23:04
+Urban population (% of total),World Bank WDI,annual,OK,704,64,2025,,,,2026-11-29 23:04
+"Manufacturing, value added (annual % growth)",World Bank WDI,annual,OK,630,58,2025,,,,2026-11-29 23:04
+"Manufacturing, value added (% of GDP)",World Bank WDI,annual,OK,674,63,2025,,,,2026-11-29 23:04
+Gross capital formation (% of GDP),World Bank WDI,annual,OK,690,64,2025,,,,2026-11-29 23:04
+Domestic credit to private sector (% of GDP),World Bank WDI,annual,OK,628,63,2025,,,,2026-11-29 23:04
+"Logistics Performance Index, overall",World Bank WDI,annual,OK,185,63,2022,,,,2026-11-29 23:04
+Real GDP growth (IMF WEO),IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:04
+"Inflation, avg consumer prices (IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:04
+"Government gross debt (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:04
+"Current account balance (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2026-11-29 23:04
+Unemployment rate (IMF WEO),IMF WEO,annual,OK,804,49,2031,,,,2026-11-29 23:04
+"Building permits (m2 floor area, SA)",Eurostat,monthly,OK,1766,13,2026M09,2,5,,2026-11-29 23:04
+"Building permits, residential (m2 floor area, SA)",Eurostat,monthly,OK,1822,13,2026M10,1,5,,2026-11-29 23:04
+"Building permits, non-residential (m2 floor area, SA)",Eurostat,monthly,OK,1822,13,2026M10,1,5,,2026-11-29 23:04
+Construction production index,Eurostat,monthly,OK,2514,18,2026M10,1,4,,2026-11-29 23:04
+Construction confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:04
+Economic Sentiment Indicator (ESI),Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:04
+Industrial confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:04
+Consumer confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,0,2,,2026-11-29 23:04
+"Industrial production index (EU, SA)",Eurostat,monthly,OK,3524,25,2026M09,2,4,,2026-11-29 23:04
+"Unemployment rate (monthly, SA)",Eurostat,monthly,OK,3456,25,2026M10,1,4,,2026-11-29 23:04
+House price index,Eurostat,quarterly,OK,1075,24,2026M06,5,8,,2026-11-29 23:04
+Construction cost index (new residential),Eurostat,quarterly,OK,928,21,2026M09,2,7,,2026-11-29 23:04
+OECD Composite Leading Indicator (CLI),OECD,monthly,OK,2130,15,2026M10,1,3,,2026-11-29 23:04
+Business confidence indicator (OECD),OECD,monthly,OK,5034,36,2026M10,1,3,,2026-11-29 23:04
+Consumer confidence indicator (OECD),OECD,monthly,OK,4631,33,2026M10,1,3,,2026-11-29 23:04
+"US housing starts (thousand units, SAAR)",FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:04
+"US building permits (thousand units, SAAR)",FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:04
+"US construction spending (USD millions, SAAR)",FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:04
+US 10-year Treasury yield (%),FRED,monthly,OK,142,1,2026M10,1,2,,2026-11-29 23:04
+US PPI iron and steel (index 1982=100),FRED,monthly,OK,142,1,2026M10,1,3,,2026-11-29 23:04
+Copper price (USD per tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:04
+Aluminium price (USD per tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:04
+Iron ore price (USD per dry tonne),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:04
+Brent crude oil price (USD per barrel),FRED,monthly,OK,141,1,2026M09,2,4,,2026-11-29 23:04
+ECB main refinancing rate,ECB,monthly,OK,143,1,2026M11,0,1,,2026-11-29 23:04
+ISM Manufacturing PMI (US),DBnomics,monthly,STALE,68,1,2025M12,11,3,latest is 11 months old (expected <= 3),2026-11-29 23:04
+"CPI inflation, % YoY",World Bank GEM,monthly,OK,6961,51,2026M08,3,6,,2026-11-29 23:04
+Industrial Production Index,World Bank GEM,monthly,OK,6323,53,2026M07,4,6,,2026-11-29 23:04
+"Merchandise Exports (USD, NSA)",World Bank GEM,monthly,OK,7594,58,2026M07,4,6,,2026-11-29 23:04
+"Merchandise Imports (USD, NSA)",World Bank GEM,monthly,OK,7498,58,2026M07,4,6,,2026-11-29 23:04
+Retail Sales Volume Index (SA),World Bank GEM,monthly,OK,3038,22,2026M07,4,6,,2026-11-29 23:04
+Real Effective Exchange Rate Index,World Bank GEM,monthly,STALE,4780,50,2024M10,25,6,latest is 25 months old (expected <= 6),2026-11-29 23:04
+Terms of Trade Index,World Bank GEM,monthly,OK,4060,35,2026M07,4,6,,2026-11-29 23:04
+Total International Reserves (USD millions),World Bank GEM,monthly,OK,6897,58,2026M07,4,6,,2026-11-29 23:04
