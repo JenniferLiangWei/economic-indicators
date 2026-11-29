@@ -1,17 +1,24 @@
 name: Update economic indicators
 
-# Runs every day at 05:30 UTC, and can be run manually from the Actions tab.
+# Twice a day: 05:30 UTC (before the European working day) and 16:30 UTC
+# (after Eurostat 10:00 UTC and US 12:30-14:00 UTC releases), plus manual runs.
 on:
   schedule:
     - cron: "30 5 * * *"
+    - cron: "30 16 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write   # allows the job to commit the refreshed CSVs back to the repo
 
+concurrency:
+  group: update-indicators
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -19,10 +26,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r requirements.txt
 
       - name: Fetch indicators
         run: python fetch_indicators.py
@@ -31,6 +39,19 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/leading_annual.csv data/leading_periodic.csv data/fetch_log.txt
-          git diff --staged --quiet || git commit -m "Auto-update indicators ($(date -u +%Y-%m-%d))"
-          git push
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -m "Auto-update indicators ($(date -u +%Y-%m-%d\ %H:%M) UTC)"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 10
+          done
+          echo "::error::Push failed after 3 attempts"; exit 1
+
+      # Runs after the commit so good data is always saved first.
+      # Fails the run (GitHub e-mails the owner) if a required indicator failed.
+      - name: Data freshness check
+        run: python fetch_indicators.py --check

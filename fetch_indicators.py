@@ -1,27 +1,48 @@
 #!/usr/bin/env python3
 # =============================================================================
-# fetch_indicators.py  (v2 - fast & bounded)
+# fetch_indicators.py  (v3 - direct sources, parallel, self-healing)
 # Leading-economic-indicator fetcher for the KONE FP&A dashboard.
 #
-# Backends (both keyless):
-#   1) World Bank  -> ALL countries fetched in ONE call per indicator (fast)
-#   2) DBnomics    -> hard-capped: max pages + 90s budget + 1 series/country
-#                     so it can never hang the job.
+# All sources are public and keyless, queried DIRECTLY at the publisher
+# (no third-party mirror), so monthly data is as fresh as the publisher allows:
+#   worldbank      World Bank WDI (annual)
+#   worldbank_gem  World Bank Global Economic Monitor (monthly, ~3-4 month lag)
+#   imf            IMF World Economic Outlook via DataMapper API (annual + forecasts)
+#   eurostat       Eurostat dissemination API (monthly / quarterly, ~1-2 month lag)
+#   oecd           OECD SDMX API (monthly, ~1 month lag)
+#   fred           FRED public CSV (US activity + global commodity prices)
+#   ecb            ECB Data Portal API (policy rate, forward-filled monthly)
+#   dbnomics       DBnomics mirror - only for series with no direct free source
 #
-# Output (matches your existing Power BI schema):
-#   data/leading_annual.csv   /   data/leading_periodic.csv   /   data/fetch_log.txt
+# Safety:
+#   * every request retries with back-off;
+#   * if an indicator fails or returns 0 rows, the previous rows for that
+#     indicator are KEPT (data is never wiped by a temporary outage);
+#   * data/freshness.csv shows status + latest period for every indicator;
+#   * `python fetch_indicators.py --check` fails the workflow on errors so
+#     GitHub e-mails the repository owner.
+#
+# Output (schema unchanged for Power BI):
+#   data/leading_annual.csv  data/leading_periodic.csv  data/fetch_log.txt
+#   data/freshness.csv (new)
 #
 # To add/remove an indicator: edit the INDICATORS list. One row each.
 # =============================================================================
 
-import csv, os, time
+import csv, io, os, sys, threading, time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import quote
 import requests
 
-OUT_DIR = "data"; os.makedirs(OUT_DIR, exist_ok=True)
-LOG = []
-def log(m): print(m); LOG.append(m)
+OUT_DIR = "data"
+ANNUAL_CSV = os.path.join(OUT_DIR, "leading_annual.csv")
+PERIODIC_CSV = os.path.join(OUT_DIR, "leading_periodic.csv")
+FRESHNESS_CSV = os.path.join(OUT_DIR, "freshness.csv")
+LOG_TXT = os.path.join(OUT_DIR, "fetch_log.txt")
+START_YEAR = 2015
+NOW = datetime.now(timezone.utc)
 
 COUNTRIES_ISO3 = [
     "DEU","CYP","BGR","ROU","SRB","MKD","MNE","HUN","ISR","CZE","POL","LVA",
@@ -43,7 +64,8 @@ ISO3_TO_ISO2 = {
     "BHR":"BH","KAZ":"KZ","KEN":"KE","UGA":"UG","MAR":"MA","EGY":"EG","ZAF":"ZA",
     "TUN":"TN","CHN":"CN","HKG":"HK","TWN":"TW","MAC":"MO","RUS":"RU","NZL":"NZ",
 }
-TARGET_CODES = set(COUNTRIES_ISO3) | set(ISO3_TO_ISO2.values())
+ISO2_TO_ISO3 = {v: k for k, v in ISO3_TO_ISO2.items()}
+ISO2_TO_ISO3["GB"] = "GBR"
 
 # Canonical full name for every ISO3 (the single name used across ALL sources)
 CANON_NAME = {
@@ -61,23 +83,29 @@ CANON_NAME = {
     "TUN":"Tunisia","CHN":"China","HKG":"Hong Kong","TWN":"Taiwan","MAC":"Macao",
     "RUS":"Russia","NZL":"New Zealand",
 }
-ISO2_TO_ISO3 = {v: k for k, v in ISO3_TO_ISO2.items()}
+
+# Aggregates kept from sources that publish them (code -> display name)
+EUROSTAT_AGGREGATES = {"EA20":"Euro area","EU27_2020":"European Union"}
+OECD_AGGREGATES = {"OECD":"OECD total","G20":"G20","G7":"G7","EA20":"Euro area","OECDE":"OECD Europe"}
+
 
 def canon_country(code):
-    """Map any ISO2 or ISO3 code to (canonical ISO3, canonical name).
-    Returns None for non-target codes (e.g. regions like WLD, EMU, U2)."""
+    """Map any ISO2 or ISO3 code to (canonical ISO3, canonical name), else None."""
     if not code:
         return None
     c = str(code).upper()
     iso3 = c if c in CANON_NAME else ISO2_TO_ISO3.get(c)
-    if iso3 and iso3 in CANON_NAME:
+    if iso3:
         return iso3, CANON_NAME[iso3]
     return None
 
 
 # ============================ INDICATOR CATALOG ==============================
+# "max_lag" = months behind today after which the indicator is flagged STALE.
+# "optional": True = a failure is reported as a warning, not a workflow error.
+ESTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
 INDICATORS = [
-    # --- World Bank (annual, keyless, rock solid) ---
+    # --- World Bank WDI (annual) ---
     {"backend":"worldbank","freq":"annual","name":"GDP growth (annual %)","wb_code":"NY.GDP.MKTP.KD.ZG"},
     {"backend":"worldbank","freq":"annual","name":"Inflation, consumer prices (annual %)","wb_code":"FP.CPI.TOTL.ZG"},
     {"backend":"worldbank","freq":"annual","name":"Real interest rate (%)","wb_code":"FR.INR.RINR"},
@@ -91,309 +119,454 @@ INDICATORS = [
     {"backend":"worldbank","freq":"annual","name":"Domestic credit to private sector (% of GDP)","wb_code":"FS.AST.PRVT.GD.ZS"},
     {"backend":"worldbank","freq":"annual","name":"Logistics Performance Index, overall","wb_code":"LP.LPI.OVRL.XQ"},
 
-    # --- DBnomics (the leading indicators not in World Bank) ---
-    {"backend":"dbnomics","freq":"monthly","name":"Building permits (m2 floor area, SA)",
-     "provider":"Eurostat","dataset":"sts_cobp_m","mask":"","explorer":"https://db.nomics.world/Eurostat/sts_cobp_m"},
-    {"backend":"dbnomics","freq":"monthly","name":"Construction production index",
-     "provider":"Eurostat","dataset":"sts_copr_m","mask":"","explorer":"https://db.nomics.world/Eurostat/sts_copr_m"},
-    {"backend":"dbnomics","freq":"monthly","name":"Construction confidence indicator",
-     "provider":"Eurostat","dataset":"ei_bsco_m","mask":"","explorer":"https://db.nomics.world/Eurostat/ei_bsco_m"},
-    {"backend":"dbnomics","freq":"quarterly","name":"House price index",
-     "provider":"Eurostat","dataset":"prc_hpi_q","mask":"","explorer":"https://db.nomics.world/Eurostat/prc_hpi_q"},
-    {"backend":"dbnomics","freq":"monthly","name":"OECD Composite Leading Indicator (CLI)",
-     "provider":"OECD","dataset":"DSD_STES@DF_CLI","mask":"","explorer":"https://db.nomics.world/OECD"},
-    {"backend":"dbnomics","freq":"monthly","name":"Economic Sentiment Indicator (ESI)",
-     "provider":"Eurostat","dataset":"ei_bssi_m_r2","mask":"","explorer":"https://db.nomics.world/Eurostat/ei_bssi_m_r2"},
-    {"backend":"dbnomics","freq":"monthly","name":"ISM Manufacturing PMI (US)",
-     "provider":"ISM","dataset":"pmi","mask":"pm","force_country":("USA","United States"),
-     "explorer":"https://db.nomics.world/ISM/pmi"},
-    {"backend":"dbnomics","freq":"monthly","name":"ECB main refinancing rate",
-     "provider":"ECB","dataset":"FM","mask":"B.U2.EUR.4F.KR.MRR_FR.LEV","force_country":("U2","Euro area"),
-     "forward_fill":True,"explorer":"https://db.nomics.world/ECB/FM"},
+    # --- IMF World Economic Outlook (annual, includes forecasts) ---
+    {"backend":"imf","freq":"annual","name":"Real GDP growth (IMF WEO)","imf_code":"NGDP_RPCH"},
+    {"backend":"imf","freq":"annual","name":"Inflation, avg consumer prices (IMF WEO)","imf_code":"PCPIPCH"},
+    {"backend":"imf","freq":"annual","name":"Government gross debt (% of GDP, IMF WEO)","imf_code":"GGXWDG_NGDP"},
+    {"backend":"imf","freq":"annual","name":"Current account balance (% of GDP, IMF WEO)","imf_code":"BCA_NGDPD"},
+    {"backend":"imf","freq":"annual","name":"Unemployment rate (IMF WEO)","imf_code":"LUR"},
 
-    # --- IMF World Economic Outlook (ANNUAL, includes 2025 & 2026 forecasts) ---
-    {"backend":"dbnomics","freq":"annual","name":"Real GDP growth (IMF WEO)",
-     "provider":"IMF","dataset":"WEO:latest","mask":".NGDP_RPCH","explorer":"https://db.nomics.world/IMF/WEO:latest"},
-    {"backend":"dbnomics","freq":"annual","name":"Inflation, avg consumer prices (IMF WEO)",
-     "provider":"IMF","dataset":"WEO:latest","mask":".PCPIPCH","explorer":"https://db.nomics.world/IMF/WEO:latest"},
-    {"backend":"dbnomics","freq":"annual","name":"Government gross debt (% of GDP, IMF WEO)",
-     "provider":"IMF","dataset":"WEO:latest","mask":".GGXWDG_NGDP","explorer":"https://db.nomics.world/IMF/WEO:latest"},
-    {"backend":"dbnomics","freq":"annual","name":"Current account balance (% of GDP, IMF WEO)",
-     "provider":"IMF","dataset":"WEO:latest","mask":".BCA_NGDPD","explorer":"https://db.nomics.world/IMF/WEO:latest"},
-    {"backend":"dbnomics","freq":"annual","name":"Unemployment rate (IMF WEO)",
-     "provider":"IMF","dataset":"WEO:latest","mask":".LUR","explorer":"https://db.nomics.world/IMF/WEO:latest"},
+    # --- Eurostat direct (construction & sentiment, Europe) ---
+    {"backend":"eurostat","freq":"monthly","name":"Building permits (m2 floor area, SA)","dataset":"sts_cobp_m",
+     "filters":{"indic_bt":"BPRM_SQM","cpa2_1":"CPA_F41001_41002","s_adj":"SCA","unit":"I21"},"max_lag":5},
+    {"backend":"eurostat","freq":"monthly","name":"Building permits, residential (m2 floor area, SA)","dataset":"sts_cobp_m",
+     "filters":{"indic_bt":"BPRM_SQM","cpa2_1":"CPA_F41001","s_adj":"SCA","unit":"I21"},"max_lag":5},
+    {"backend":"eurostat","freq":"monthly","name":"Building permits, non-residential (m2 floor area, SA)","dataset":"sts_cobp_m",
+     "filters":{"indic_bt":"BPRM_SQM","cpa2_1":"CPA_F41002","s_adj":"SCA","unit":"I21"},"max_lag":5},
+    {"backend":"eurostat","freq":"monthly","name":"Construction production index","dataset":"sts_copr_m",
+     "filters":{"indic_bt":"PRD","nace_r2":"F","s_adj":"SCA","unit":"I21"},"max_lag":4},
+    {"backend":"eurostat","freq":"monthly","name":"Construction confidence indicator","dataset":"ei_bssi_m_r2",
+     "filters":{"indic":"BS-CCI-BAL","s_adj":"SA"},"max_lag":2},
+    {"backend":"eurostat","freq":"monthly","name":"Economic Sentiment Indicator (ESI)","dataset":"ei_bssi_m_r2",
+     "filters":{"indic":"BS-ESI-I","s_adj":"SA"},"max_lag":2},
+    {"backend":"eurostat","freq":"monthly","name":"Industrial confidence indicator","dataset":"ei_bssi_m_r2",
+     "filters":{"indic":"BS-ICI-BAL","s_adj":"SA"},"max_lag":2},
+    {"backend":"eurostat","freq":"monthly","name":"Consumer confidence indicator","dataset":"ei_bssi_m_r2",
+     "filters":{"indic":"BS-CSMCI-BAL","s_adj":"SA"},"max_lag":2},
+    {"backend":"eurostat","freq":"monthly","name":"Industrial production index (EU, SA)","dataset":"sts_inpr_m",
+     "filters":{"indic_bt":"PRD","nace_r2":"B-D","s_adj":"SCA","unit":"I21"},"max_lag":4},
+    {"backend":"eurostat","freq":"monthly","name":"Unemployment rate (monthly, SA)","dataset":"une_rt_m",
+     "filters":{"s_adj":"SA","age":"TOTAL","sex":"T","unit":"PC_ACT"},"max_lag":4},
+    {"backend":"eurostat","freq":"quarterly","name":"House price index","dataset":"prc_hpi_q",
+     "filters":{"purchase":"TOTAL","unit":"I15_Q"},"max_lag":8},
+    {"backend":"eurostat","freq":"quarterly","name":"Construction cost index (new residential)","dataset":"sts_copi_q",
+     "filters":{"indic_bt":"COST","cpa2_1":"CPA_F41001_X_410014","s_adj":"NSA","unit":"I21"},"max_lag":7},
 
-    # --- World Bank GEM (MONTHLY, your original set, source=15) ---
+    # --- OECD direct (global incl. China / India / Asia) ---
+    {"backend":"oecd","freq":"monthly","name":"OECD Composite Leading Indicator (CLI)",
+     "flow":"OECD.SDD.STES,DSD_STES@DF_CLI,","key":".M.LI...AA...H","max_lag":3},
+    {"backend":"oecd","freq":"monthly","name":"Business confidence indicator (OECD)",
+     "flow":"OECD.SDD.STES,DSD_STES@DF_CLI,","key":".M.BCICP...AA...H","max_lag":3},
+    {"backend":"oecd","freq":"monthly","name":"Consumer confidence indicator (OECD)",
+     "flow":"OECD.SDD.STES,DSD_STES@DF_CLI,","key":".M.CCICP...AA...H","max_lag":3},
+
+    # --- FRED: US construction & rates ---
+    {"backend":"fred","freq":"monthly","name":"US housing starts (thousand units, SAAR)","fred_id":"HOUST","country":"USA","max_lag":3},
+    {"backend":"fred","freq":"monthly","name":"US building permits (thousand units, SAAR)","fred_id":"PERMIT","country":"USA","max_lag":3},
+    {"backend":"fred","freq":"monthly","name":"US construction spending (USD millions, SAAR)","fred_id":"TTLCONS","country":"USA","max_lag":4},
+    {"backend":"fred","freq":"monthly","name":"US 10-year Treasury yield (%)","fred_id":"GS10","country":"USA","max_lag":2},
+    {"backend":"fred","freq":"monthly","name":"US PPI iron and steel (index 1982=100)","fred_id":"WPU101","country":"USA","max_lag":3},
+    # --- FRED (IMF primary commodity prices): KONE material-cost drivers ---
+    {"backend":"fred","freq":"monthly","name":"Copper price (USD per tonne)","fred_id":"PCOPPUSDM","country":"WLD","max_lag":4},
+    {"backend":"fred","freq":"monthly","name":"Aluminium price (USD per tonne)","fred_id":"PALUMUSDM","country":"WLD","max_lag":4},
+    {"backend":"fred","freq":"monthly","name":"Iron ore price (USD per dry tonne)","fred_id":"PIORECRUSDM","country":"WLD","max_lag":4},
+    {"backend":"fred","freq":"monthly","name":"Brent crude oil price (USD per barrel)","fred_id":"POILBREUSDM","country":"WLD","max_lag":4},
+
+    # --- ECB direct ---
+    {"backend":"ecb","freq":"monthly","name":"ECB main refinancing rate","key":"FM/B.U2.EUR.4F.KR.MRR_FR.LEV","max_lag":1},
+
+    # --- DBnomics mirror (no free direct source) ---
+    {"backend":"dbnomics","freq":"monthly","name":"ISM Manufacturing PMI (US)","provider":"ISM","dataset":"pmi",
+     "mask":"pm","country":"USA","max_lag":3,"optional":True},
+
+    # --- World Bank GEM (monthly; World Bank publishes with ~3-4 month lag) ---
     {"backend":"worldbank_gem","freq":"monthly","name":"CPI inflation, % YoY","wb_code":"CPTOTSAXNZGY"},
     {"backend":"worldbank_gem","freq":"monthly","name":"Industrial Production Index","wb_code":"IPTOTNSKD"},
     {"backend":"worldbank_gem","freq":"monthly","name":"Merchandise Exports (USD, NSA)","wb_code":"DXGSRMRCHNSCD"},
     {"backend":"worldbank_gem","freq":"monthly","name":"Merchandise Imports (USD, NSA)","wb_code":"DMGSRMRCHNSCD"},
     {"backend":"worldbank_gem","freq":"monthly","name":"Retail Sales Volume Index (SA)","wb_code":"RETSALESSA"},
-    {"backend":"worldbank_gem","freq":"monthly","name":"Real Effective Exchange Rate Index","wb_code":"REER"},
+    {"backend":"worldbank_gem","freq":"monthly","name":"Real Effective Exchange Rate Index","wb_code":"REER","optional":True},
     {"backend":"worldbank_gem","freq":"monthly","name":"Terms of Trade Index","wb_code":"TOT"},
     {"backend":"worldbank_gem","freq":"monthly","name":"Total International Reserves (USD millions)","wb_code":"TOTRESV"},
 ]
+DEFAULT_MAX_LAG = {"worldbank_gem": 6}
+SOURCE_LABEL = {"worldbank":"World Bank WDI","worldbank_gem":"World Bank GEM","imf":"IMF WEO",
+                "eurostat":"Eurostat","oecd":"OECD","fred":"FRED","ecb":"ECB","dbnomics":"DBnomics"}
 # =============================================================================
 
 ANNUAL_FIELDS   = ["Country Code","Country Name","Indicator Code","Indicator Name","Year","Value"]
 PERIODIC_FIELDS = ["Country","Country Name","Indicator Code","Indicator Name",
                    "Date","Year","Month","Calendar Date","Month-Year","Value"]
-annual_rows, periodic_rows = [], []
+FRESHNESS_FIELDS = ["Indicator Name","Source","Frequency","Status","Rows","Countries",
+                    "Latest Period","Months Behind","Max Expected Lag (months)","Message","Checked At (UTC)"]
 MONTH_ABBR = {1:"Jan",2:"Feb",3:"Mar",4:"Apr",5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct",11:"Nov",12:"Dec"}
-START_YEAR = 2015
 
-def add_periodic(cc, cn, icode, iname, y, m, v):
-    periodic_rows.append({"Country":cc,"Country Name":cn,"Indicator Code":icode,"Indicator Name":iname,
-        "Date":f"{y}M{m:02d}","Year":str(y),"Month":MONTH_ABBR[m],
-        "Calendar Date":f"01.{m:02d}.{y}","Month-Year":f"{MONTH_ABBR[m]}'{str(y)[-2:]}","Value":v})
+_log_lock = threading.Lock()
+LOG = []
+def log(m):
+    with _log_lock:
+        print(m, flush=True); LOG.append(m)
 
-session = requests.Session()
-session.headers.update({"User-Agent":"KONE-FPA-indicator-fetch/2.0"})
+_tls = threading.local()
+def _session():
+    s = getattr(_tls, "s", None)
+    if s is None:
+        s = requests.Session()
+        s.headers.update({"User-Agent":"KONE-FPA-indicator-fetch/3.0"})
+        _tls.s = s
+    return s
 
-# ---------------------------- World Bank (batched) ---------------------------
-def fetch_worldbank(ind):
-    code, name = ind["wb_code"], ind["name"]
-    codes = ";".join(COUNTRIES_ISO3 + WB_REGIONS)   # all in ONE request
-    got, page, pages = 0, 1, 1
-    while page <= pages:
-        url = (f"https://api.worldbank.org/v2/country/{codes}/indicator/{code}"
-               f"?date={START_YEAR}:2026&format=json&per_page=20000&page={page}")
-        r = None
-        for attempt in range(3):                 # retry transient timeouts
-            try:
-                r = session.get(url, timeout=30); break
-            except requests.exceptions.RequestException as ex:
-                log(f"  WB retry {attempt+1} {code}: {ex}"); time.sleep(3)
-        if r is None or r.status_code != 200: break
-        j = r.json()
-        if not (len(j) > 1 and isinstance(j[1], list)): break
-        pages = j[0].get("pages", 1)
-        for e in j[1]:
-            if e.get("value") is not None:
-                canon = canon_country(e["country"]["id"])
-                if canon:
-                    cc, cn = canon                       # normalized country
-                else:
-                    cc, cn = e["country"]["id"], e["country"]["value"]   # region (World, Euro area...)
-                annual_rows.append({"Country Code":cc,"Country Name":cn,
-                    "Indicator Code":code,"Indicator Name":name,"Year":e["date"],"Value":e["value"]})
-                got += 1
-        page += 1
-    log(f"[WorldBank] {name}: {got} rows")
+class FetchError(Exception):
+    pass
 
-# ------------------------- World Bank GEM (monthly) --------------------------
-def fetch_worldbank_gem(ind):
-    code, name = ind["wb_code"], ind["name"]
-    codes = ";".join(COUNTRIES_ISO3 + WB_GEM_REGIONS)
-    got, page, pages = 0, 1, 1
-    while page <= pages:
-        url = (f"https://api.worldbank.org/v2/country/{codes}/indicator/{code}"
-               f"?date={START_YEAR}M01:2026M12&source=15&format=json&per_page=20000&page={page}")
-        r = None
-        for attempt in range(3):
-            try:
-                r = session.get(url, timeout=30); break
-            except requests.exceptions.RequestException as ex:
-                log(f"  GEM retry {attempt+1} {code}: {ex}"); time.sleep(3)
-        if r is None or r.status_code != 200: break
-        j = r.json()
-        if not (len(j) > 1 and isinstance(j[1], list)): break
-        pages = j[0].get("pages", 1)
-        for e in j[1]:
-            if e.get("value") is None: continue
-            raw = e["date"]
-            if "M" not in raw: continue
-            y = int(raw[:4]); m = int(raw.split("M")[1])
-            if y < START_YEAR: continue
-            canon = canon_country(e["country"]["id"])
-            if canon:
-                cc, cn = canon
-            else:
-                cc, cn = e["country"]["id"], e["country"]["value"]   # region passthrough
-            add_periodic(cc, cn, code, name, y, m, e["value"])
-            got += 1
-        page += 1
-    log(f"[WorldBank GEM] {name}: {got} rows")
+def http_get(url, headers=None, attempts=4, timeout=(10, 60)):
+    """GET with retries and back-off; raises FetchError after the last attempt."""
+    last = "no response"
+    for i in range(attempts):
+        try:
+            r = _session().get(url, headers=headers, timeout=timeout)
+            if r.status_code == 200:
+                return r
+            last = f"HTTP {r.status_code}"
+            if r.status_code in (400, 401, 403, 404):
+                break
+        except requests.exceptions.RequestException as ex:
+            last = type(ex).__name__ + ": " + str(ex)[:140]
+        if i < attempts - 1:
+            time.sleep(min(3 * 2 ** i, 20))
+    raise FetchError(f"{last} ({url[:140]})")
 
-# ---------------------------- DBnomics (capped) ------------------------------
-def _country_from_doc(doc):
-    dims = doc.get("dimensions", {}) or {}
-    dvl  = doc.get("dimensions_values_labels", {}) or {}
-    # 1) known geography dimension keys (existing behaviour)
-    for k in ("geo","REF_AREA","LOCATION","Country","COUNTRY","country","area","AREA"):
-        if k in dims and dims[k]:
-            v = dims[k]
-            lab = dvl.get(k, {}).get(v) if isinstance(dvl.get(k), dict) else None
-            return v, (lab or v)
-    # 2) any dimension whose value is a known country code (covers IMF WEO etc.)
-    for k, v in dims.items():
-        if isinstance(v, str) and v.upper() in TARGET_CODES:
-            lab = dvl.get(k, {}).get(v) if isinstance(dvl.get(k), dict) else None
-            return v, (lab or v)
-    # 3) fallback: country code as the prefix of the series code (WEO: "DEU.NGDP_RPCH")
-    sc = doc.get("series_code", "")
-    if sc:
-        p = sc.split(".")[0]
-        if p.upper() in TARGET_CODES:
-            return p, p
-    return None, None
-
-def _parse_period(per):
+def parse_period(per):
+    """'2026-10' / '2026M10' / '2026-Q2' / '2026' / '2026-09-16' -> (year, month)."""
+    p = str(per).strip()
     try:
-        per = str(per)
-        if "Q" in per:  return int(per[:4]), {1:3,2:6,3:9,4:12}.get(int(per.split("Q")[-1]),12)
-        if "M" in per:  return int(per[:4]), int(per.split("M")[-1])
-        if "-" in per:
-            p = per.split("-"); return int(p[0]), (int(p[1]) if len(p)>1 else 12)
-        return int(per[:4]), 12
-    except Exception:
+        if "Q" in p:
+            return int(p[:4]), {1:3, 2:6, 3:9, 4:12}[int(p.split("Q")[-1])]
+        if "M" in p:
+            return int(p[:4]), int(p.split("M")[-1])
+        if "-" in p:
+            parts = p.split("-")
+            return int(parts[0]), int(parts[1])
+        return int(p[:4]), 12
+    except (ValueError, KeyError, IndexError):
         return None, None
 
-def _pairs_from_observations(raw):
-    pairs = []
-    if isinstance(raw, dict):
-        for per, val in raw.items():
-            pairs.append((per, val))
-        return pairs
-    if isinstance(raw, list):
-        for it in raw:
-            if isinstance(it, (list, tuple)) and len(it) >= 2:
-                pairs.append((it[0], it[1]))
-                continue
-            if isinstance(it, dict):
-                per = (it.get("period") or it.get("date") or it.get("time_period")
-                       or it.get("time") or it.get("period_code"))
-                val = it.get("value")
-                if val is None:
-                    for vk in ("obs_value", "obs", "v"):
-                        if vk in it and it.get(vk) is not None:
-                            val = it.get(vk); break
-                if per is not None:
-                    pairs.append((per, val))
-    return pairs
+def to_float(v):
+    if v is None:
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return None if f != f else f  # drop NaN
 
-def _doc_observations(doc, series_payload):
-    # Old schema: parallel arrays on each doc
-    period = doc.get("period", [])
-    value = doc.get("value", [])
-    if isinstance(period, list) and isinstance(value, list) and period and value:
-        return list(zip(period, value))
-    # New schema (doc-level): observations can be dict/list of points
-    pairs = _pairs_from_observations(doc.get("observations"))
-    if pairs:
-        return pairs
-    # Fallback schema (series-level): observations may be keyed by series_code
-    obs_map = series_payload.get("observations") if isinstance(series_payload, dict) else None
-    if isinstance(obs_map, dict):
-        sc = doc.get("series_code")
-        if sc in obs_map:
-            pairs = _pairs_from_observations(obs_map.get(sc))
-            if pairs:
-                return pairs
-    return []
+# Each fetcher returns a list of points: (country_code, country_name, indicator_code, year, month, value)
+
+def _wb_rows(ind, source_qs, regions, monthly):
+    code = ind["wb_code"]
+    codes = ";".join(COUNTRIES_ISO3 + regions)
+    date = f"{START_YEAR}M01:{NOW.year}M12" if monthly else f"{START_YEAR}:{NOW.year}"
+    pts, page, pages = [], 1, 1
+    while page <= pages:
+        url = (f"https://api.worldbank.org/v2/country/{codes}/indicator/{code}"
+               f"?date={date}{source_qs}&format=json&per_page=20000&page={page}")
+        j = http_get(url, timeout=(10, 90), attempts=5).json()
+        if not (isinstance(j, list) and len(j) > 1 and isinstance(j[1], list)):
+            msg = j[0].get("message") if isinstance(j, list) and j and isinstance(j[0], dict) else j
+            raise FetchError(f"unexpected World Bank response: {str(msg)[:160]}")
+        pages = j[0].get("pages", 1)
+        for e in j[1]:
+            v = to_float(e.get("value"))
+            if v is None:
+                continue
+            if monthly:
+                raw = e.get("date", "")
+                if "M" not in raw:
+                    continue
+                y, m = parse_period(raw)
+            else:
+                y, m = parse_period(e.get("date"))[0], None
+            if y is None or y < START_YEAR:
+                continue
+            canon = canon_country(e["country"]["id"])
+            cc, cn = canon if canon else (e["country"]["id"], e["country"]["value"])
+            pts.append((cc, cn, code, y, m, v))
+        page += 1
+    return pts
+
+def fetch_worldbank(ind):
+    return _wb_rows(ind, "", WB_REGIONS, monthly=False)
+
+def fetch_worldbank_gem(ind):
+    return _wb_rows(ind, "&source=15", WB_GEM_REGIONS, monthly=True)
+
+def fetch_imf(ind):
+    code = ind["imf_code"]
+    j = http_get(f"https://www.imf.org/external/datamapper/api/v1/{code}").json()
+    by_country = (j.get("values") or {}).get(code) or {}
+    pts = []
+    for iso3, series in by_country.items():
+        canon = canon_country(iso3)
+        if not canon or iso3 not in CANON_NAME:
+            continue
+        for year, val in series.items():
+            v = to_float(val)
+            if v is None or not str(year).isdigit() or int(year) < START_YEAR:
+                continue
+            pts.append((canon[0], canon[1], f"IMF.WEO.{code}", int(year), None, v))
+    return pts
+
+def fetch_eurostat(ind):
+    ds, filters = ind["dataset"], ind["filters"]
+    since = f"{START_YEAR}-Q1" if ind["freq"] == "quarterly" else f"{START_YEAR}-01"
+    qs = "&".join(f"{k}={quote(v)}" for k, v in filters.items())
+    url = (f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}"
+           f"?format=JSON&lang=EN&sinceTimePeriod={since}&{qs}")
+    j = http_get(url).json()
+    ids, sizes, values = j.get("id", []), j.get("size", []), j.get("value", {})
+    if not ids or not values:
+        return []
+    rev = {d: {pos: code for code, pos in j["dimension"][d]["category"]["index"].items()} for d in ids}
+    strides = [1] * len(sizes)
+    for k in range(len(sizes) - 2, -1, -1):
+        strides[k] = strides[k + 1] * sizes[k + 1]
+    gi, ti = ids.index("geo"), ids.index("time")
+    icode = f"ESTAT.{ds}." + ".".join(filters.values())
+    pts = []
+    for flat, val in values.items():
+        v = to_float(val)
+        if v is None:
+            continue
+        flat = int(flat)
+        geo = rev["geo"][(flat // strides[gi]) % sizes[gi]]
+        per = rev["time"][(flat // strides[ti]) % sizes[ti]]
+        if geo in EUROSTAT_AGGREGATES:
+            cc, cn = geo, EUROSTAT_AGGREGATES[geo]
+        else:
+            canon = canon_country(geo)
+            if not canon:
+                continue
+            cc, cn = canon
+        y, m = parse_period(per)
+        if y is None or y < START_YEAR:
+            continue
+        pts.append((cc, cn, icode, y, m, v))
+    return pts
+
+def fetch_oecd(ind):
+    url = (f"https://sdmx.oecd.org/public/rest/data/{ind['flow']}/{ind['key']}"
+           f"?startPeriod={START_YEAR}-01&dimensionAtObservation=AllDimensions")
+    r = http_get(url, headers={"Accept":"application/vnd.sdmx.data+csv; charset=utf-8"}, timeout=(10, 120))
+    icode = "OECD." + ind["flow"].split(",")[1] + "." + ind["key"].strip(".")
+    pts = []
+    for row in csv.DictReader(io.StringIO(r.text)):
+        area, v = row.get("REF_AREA"), to_float(row.get("OBS_VALUE"))
+        if v is None:
+            continue
+        if area in OECD_AGGREGATES:
+            cc, cn = area, OECD_AGGREGATES[area]
+        else:
+            canon = canon_country(area)
+            if not canon:
+                continue
+            cc, cn = canon
+        y, m = parse_period(row.get("TIME_PERIOD"))
+        if y is None or y < START_YEAR:
+            continue
+        pts.append((cc, cn, icode, y, m, v))
+    return pts
+
+def _country_label(code):
+    return canon_country(code) or (code, {"WLD":"World"}.get(code, code))
+
+def fetch_fred(ind):
+    sid = ind["fred_id"]
+    r = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={START_YEAR}-01-01")
+    cc, cn = _country_label(ind["country"])
+    pts = []
+    rows = csv.reader(io.StringIO(r.text))
+    next(rows, None)
+    for row in rows:
+        if len(row) < 2:
+            continue
+        v = to_float(row[1])
+        y, m = parse_period(row[0])
+        if v is None or y is None or y < START_YEAR:
+            continue
+        pts.append((cc, cn, f"FRED.{sid}", y, m, v))
+    return pts
+
+def fetch_ecb(ind):
+    """Policy rate (published on change dates) -> month-end level, forward-filled to today."""
+    r = http_get(f"https://data-api.ecb.europa.eu/service/data/{ind['key']}?format=csvdata")
+    changes = []
+    for row in csv.DictReader(io.StringIO(r.text)):
+        v = to_float(row.get("OBS_VALUE"))
+        if v is not None and row.get("TIME_PERIOD"):
+            changes.append((row["TIME_PERIOD"], v))
+    changes.sort()
+    if not changes:
+        return []
+    monthly, cur, i = [], None, 0
+    y, m = START_YEAR, 1
+    while (y, m) <= (NOW.year, NOW.month):
+        month_end = f"{y:04d}-{m:02d}-31"
+        while i < len(changes) and changes[i][0] <= month_end:
+            cur = changes[i][1]; i += 1
+        if cur is not None:
+            monthly.append(("U2", "Euro area", "ECB." + ind["key"].replace("/", "."), y, m, cur))
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return monthly
 
 def fetch_dbnomics(ind):
-    prov, ds, mask = ind["provider"], ind["dataset"], ind.get("mask","")
-    name, freq = ind["name"], ind["freq"]
-    base = f"https://api.db.nomics.world/v22/series/{prov}/{ds}"
-    if mask: base += "/" + quote(mask, safe="+.")
-    fc = ind.get("force_country")
-    best = {}          # country -> {"last":"YYYYMM","cn":,"icode":,"obs":[(y,m,val)]}
-    MAX_PAGES, limit = 25, 100
-    deadline = time.time() + 90      # hard 90s budget per indicator
-    page, offset, total = 0, 0, None
-    while page < MAX_PAGES and time.time() < deadline:
-        used_limit, r, req_err = limit, None, None
-        for lim, timeout_sec in ((limit, 25), (25, 45)):   # fallback: smaller page + longer timeout
-            try:
-                r = session.get(f"{base}?observations=1&limit={lim}&offset={offset}", timeout=timeout_sec)
-                used_limit = lim
-                req_err = None
-                break
-            except requests.exceptions.RequestException as ex:
-                req_err = ex
-        if r is None:
-            log(f"[DBnomics] {name} ({prov}/{ds}) ERROR: {req_err} -> {ind.get('explorer','')}"); return
-        if r.status_code != 200:
-            log(f"[DBnomics] {name} ({prov}/{ds}) HTTP {r.status_code} -> {ind.get('explorer','')}"); return
-        payload = r.json()
-        series = payload.get("series", {}) if isinstance(payload, dict) else {}
-        docs = series.get("docs", [])
-        if not docs: break
-        if total is None: total = series.get("num_found", 0)
-        for doc in docs:
-            if fc:
-                cc, cn = fc
-            else:
-                raw_cc, _ = _country_from_doc(doc)
-                canon = canon_country(raw_cc)
-                if not canon: continue
-                cc, cn = canon
-            obs, last = [], ""
-            for per, val in _doc_observations(doc, series):
-                if val is None or per is None: continue
-                y, m = _parse_period(per)
-                if y is None or not (1 <= m <= 12) or y < START_YEAR: continue
-                obs.append((y, m, val))
-                pk = f"{y:04d}{m:02d}"
-                if pk > last: last = pk
-            if not obs: continue
-            obs.sort(key=lambda x: (x[0], x[1]))   # keep monthly collapse behavior deterministic
-            key = (cc or "").upper()
-            cur = best.get(key)
-            # keep the series that runs FURTHEST (tie: the one with more points)
-            if cur is None or last > cur["last"] or (last == cur["last"] and len(obs) > len(cur["obs"])):
-                best[key] = {"last":last, "cc":cc, "cn":cn,
-                             "icode":doc.get("series_code", f"{prov}.{ds}"), "obs":obs}
-        limit = used_limit
-        offset += used_limit; page += 1
-        if total is not None and offset >= total: break
-    # emit the chosen series
-    collapse = ind.get("monthly_collapse") or ind.get("forward_fill")
-    ffill = ind.get("forward_fill")
-    got, latest = 0, ""
-    for b in best.values():
-        obs = b["obs"]
-        if collapse and freq != "annual":
-            md = {}
-            for (y, m, val) in obs:      # obs are chronological -> last day wins
-                md[(y, m)] = val
-            if ffill and md:
-                now = datetime.now(timezone.utc)
-                yy, mm = sorted(md)[0]
-                cur, out = None, {}
-                while (yy, mm) <= (now.year, now.month):
-                    if (yy, mm) in md: cur = md[(yy, mm)]
-                    if cur is not None: out[(yy, mm)] = cur
-                    mm += 1
-                    if mm > 12: mm = 1; yy += 1
-                md = out
-            obs = [(y, m, v) for (y, m), v in md.items()]
-        for (y, m, val) in obs:
-            got += 1
-            pk = f"{y:04d}{m:02d}"
-            if pk > latest: latest = pk
-            if freq == "annual":
-                annual_rows.append({"Country Code":b["cc"],"Country Name":b["cn"],
-                    "Indicator Code":b["icode"],"Indicator Name":name,"Year":str(y),"Value":val})
-            else:
-                add_periodic(b["cc"], b["cn"], b["icode"], name, y, m, val)
-    last_lbl = f"{latest[:4]}M{latest[4:]}" if latest else "-"
-    flag = "" if got else f"  <-- 0 rows, CHECK CODES: {ind.get('explorer','')}"
-    log(f"[DBnomics] {name} ({prov}/{ds}): {got} rows, {len(best)} countries, latest {last_lbl}{flag}")
+    url = (f"https://api.db.nomics.world/v22/series/{ind['provider']}/{ind['dataset']}/"
+           f"{quote(ind['mask'], safe='+.')}?observations=1")
+    j = http_get(url, attempts=3, timeout=(10, 60)).json()
+    docs = ((j or {}).get("series") or {}).get("docs") or []
+    cc, cn = _country_label(ind["country"])
+    pts = []
+    for doc in docs[:1]:
+        for per, val in zip(doc.get("period", []), doc.get("value", [])):
+            v = to_float(val)
+            y, m = parse_period(per)
+            if v is None or y is None or y < START_YEAR:
+                continue
+            pts.append((cc, cn, doc.get("series_code", ind["mask"]), y, m, v))
+    return pts
 
-# --------------------------------- run ---------------------------------------
-log(f"Run started {datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')}")
-for ind in INDICATORS:
-    b = ind["backend"]
-    if b == "worldbank":       fetch_worldbank(ind)
-    elif b == "worldbank_gem": fetch_worldbank_gem(ind)
-    else:                      fetch_dbnomics(ind)
+FETCHERS = {"worldbank":fetch_worldbank, "worldbank_gem":fetch_worldbank_gem, "imf":fetch_imf,
+            "eurostat":fetch_eurostat, "oecd":fetch_oecd, "fred":fetch_fred, "ecb":fetch_ecb,
+            "dbnomics":fetch_dbnomics}
 
-with open(os.path.join(OUT_DIR,"leading_annual.csv"),"w",newline="",encoding="utf-8") as f:
-    w=csv.DictWriter(f,fieldnames=ANNUAL_FIELDS); w.writeheader(); w.writerows(annual_rows)
-with open(os.path.join(OUT_DIR,"leading_periodic.csv"),"w",newline="",encoding="utf-8") as f:
-    w=csv.DictWriter(f,fieldnames=PERIODIC_FIELDS); w.writeheader(); w.writerows(periodic_rows)
-log(f"DONE  annual={len(annual_rows)} rows  periodic={len(periodic_rows)} rows")
-with open(os.path.join(OUT_DIR,"fetch_log.txt"),"w",encoding="utf-8") as f:
-    f.write("\n".join(LOG))
+# ------------------------------ output helpers -------------------------------
+def periodic_row(cc, cn, icode, iname, y, m, v):
+    return {"Country":cc,"Country Name":cn,"Indicator Code":icode,"Indicator Name":iname,
+            "Date":f"{y}M{m:02d}","Year":str(y),"Month":MONTH_ABBR[m],
+            "Calendar Date":f"01.{m:02d}.{y}","Month-Year":f"{MONTH_ABBR[m]}'{str(y)[-2:]}","Value":v}
+
+def annual_row(cc, cn, icode, iname, y, v):
+    return {"Country Code":cc,"Country Name":cn,"Indicator Code":icode,"Indicator Name":iname,
+            "Year":str(y),"Value":v}
+
+def load_previous(path):
+    prev = defaultdict(list)
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                prev[row.get("Indicator Name", "")].append(row)
+    return prev
+
+def months_behind(y, m):
+    return (NOW.year * 12 + NOW.month) - (y * 12 + m)
+
+def latest_of_rows(rows, annual):
+    best = None
+    for r in rows:
+        if annual:
+            k = (int(r["Year"]), 12)
+        else:
+            k = parse_period(r["Date"])
+        if k[0] is not None and (best is None or k > best):
+            best = k
+    return best
+
+def run_one(ind):
+    t0 = time.time()
+    try:
+        pts = FETCHERS[ind["backend"]](ind)
+        return ind, pts, None, time.time() - t0
+    except Exception as ex:  # one bad source must never stop the others
+        return ind, [], f"{type(ex).__name__}: {ex}", time.time() - t0
+
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    log(f"Run started {NOW.isoformat().replace('+00:00', 'Z')}  (v3, {len(INDICATORS)} indicators)")
+    prev_annual, prev_periodic = load_previous(ANNUAL_CSV), load_previous(PERIODIC_CSV)
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(run_one, INDICATORS))
+
+    annual_rows, periodic_rows, fresh = [], [], []
+    checked = NOW.strftime("%Y-%m-%d %H:%M")
+    for ind, pts, err, secs in results:
+        name, freq, annual = ind["name"], ind["freq"], ind["freq"] == "annual"
+        source = SOURCE_LABEL[ind["backend"]]
+        if pts:
+            seen, rows = set(), []
+            for cc, cn, icode, y, m, v in pts:
+                key = (cc, y, m)
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(annual_row(cc, cn, icode, name, y, v) if annual
+                            else periodic_row(cc, cn, icode, name, y, m, v))
+            status, msg = "OK", ""
+        else:
+            rows = (prev_annual if annual else prev_periodic).get(name, [])
+            status = "KEPT_PREVIOUS" if rows else "FAILED"
+            msg = err or "source returned 0 rows"
+        (annual_rows if annual else periodic_rows).extend(rows)
+
+        latest = latest_of_rows(rows, annual)
+        countries = len({r.get("Country Code") or r.get("Country") for r in rows})
+        lag_txt, behind = "", ""
+        max_lag = ind.get("max_lag", DEFAULT_MAX_LAG.get(ind["backend"]))
+        if latest and not annual:
+            behind = months_behind(*latest)
+            if status == "OK" and max_lag is not None and behind > max_lag:
+                status, msg = "STALE", f"latest is {behind} months old (expected <= {max_lag})"
+        if latest:
+            lag_txt = str(latest[0]) if annual else f"{latest[0]}M{latest[1]:02d}"
+        if status in ("FAILED", "KEPT_PREVIOUS") and ind.get("optional"):
+            msg = "(optional) " + msg
+        fresh.append({"Indicator Name":name,"Source":source,"Frequency":freq,"Status":status,
+                      "Rows":len(rows),"Countries":countries,"Latest Period":lag_txt or "-",
+                      "Months Behind":behind,"Max Expected Lag (months)":"" if annual else (max_lag or ""),
+                      "Message":msg,"Checked At (UTC)":checked})
+        log(f"[{source}] {name}: {status} {len(rows)} rows, {countries} countries, "
+            f"latest {lag_txt or '-'} ({secs:.1f}s){'  ' + msg if msg else ''}")
+
+    with open(ANNUAL_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=ANNUAL_FIELDS); w.writeheader(); w.writerows(annual_rows)
+    with open(PERIODIC_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=PERIODIC_FIELDS); w.writeheader(); w.writerows(periodic_rows)
+    with open(FRESHNESS_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FRESHNESS_FIELDS); w.writeheader(); w.writerows(fresh)
+    log(f"DONE  annual={len(annual_rows)} rows  periodic={len(periodic_rows)} rows  "
+        f"in {(datetime.now(timezone.utc) - NOW).total_seconds():.0f}s")
+    with open(LOG_TXT, "w", encoding="utf-8") as f:
+        f.write("\n".join(LOG) + "\n")
+
+def check():
+    """Write a GitHub job summary and exit 1 if any required indicator failed."""
+    with open(FRESHNESS_CSV, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    optional = {i["name"] for i in INDICATORS if i.get("optional")}
+    errors = [r for r in rows if r["Status"] in ("FAILED", "KEPT_PREVIOUS") and r["Indicator Name"] not in optional]
+    warns = [r for r in rows if r not in errors and r["Status"] != "OK"]
+    lines = ["## Economic indicators - data freshness", "",
+             f"OK: {sum(r['Status'] == 'OK' for r in rows)} / {len(rows)}  |  "
+             f"errors: {len(errors)}  |  warnings: {len(warns)}", "",
+             "| Indicator | Source | Status | Latest | Months behind | Message |",
+             "|---|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['Indicator Name']} | {r['Source']} | {r['Status']} | {r['Latest Period']} | "
+                     f"{r['Months Behind']} | {r['Message'].replace('|', '/')} |")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    else:
+        print("\n".join(lines))
+    for r in warns:
+        print(f"::warning title={r['Indicator Name']}::{r['Status']} {r['Message']}")
+    for r in errors:
+        print(f"::error title={r['Indicator Name']}::{r['Status']} {r['Message']}")
+    return 1 if errors else 0
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        sys.exit(check())
+    main()
