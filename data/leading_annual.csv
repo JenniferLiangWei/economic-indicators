@@ -4761,27 +4761,28 @@ ZAF,South Africa,NV.IND.MANF.KD.ZG,"Manufacturing, value added (annual % growth)
 ZAF,South Africa,NV.IND.MANF.KD.ZG,"Manufacturing, value added (annual % growth)",2017,-0.188364593198756
 ZAF,South Africa,NV.IND.MANF.KD.ZG,"Manufacturing, value added (annual % growth)",2016,0.449473153573493
 ZAF,South Africa,NV.IND.MANF.KD.ZG,"Manufacturing, value added (annual % growth)",2015,-0.185399244282777
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.37365289381873
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.22838472881204
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.38547098464774
 ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,9.45859478112557
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,8.54436252357344
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,8.7723443499182
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.99207371569774
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.84288272527487
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,8.72303484298905
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,9.13505350559625
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,9.0412591716862
-ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,8.8850255543667
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,5.31714561568853
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,5.37633044467869
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,5.26935642156248
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,5.28875408553718
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,5.43021286709902
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,5.50480994024151
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,5.45170917330074
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,5.58025754369151
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,5.6370711506194
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,5.93628731808457
-AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,6.16187153809786
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,8.54436272333569
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,8.77234455477566
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.99207387811633
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.84288278657288
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,8.72303505314695
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,9.13505340715541
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,9.04125921746365
+ARE,United Arab Emirates,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,8.88502539511405
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,5.25955319113841
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,5.34333705889127
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,5.2298994960285
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,5.25847504436978
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,5.39665846977748
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,5.46839358747589
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,5.42710032626427
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,5.54611542019191
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,5.60525002427639
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,5.90132800074675
+AUS,Australia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,6.12845000565011
 BEL,Belgium,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,11.1712290968767
 BEL,Belgium,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,11.4440979987072
 BEL,Belgium,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,11.9731867449011
@@ -4812,35 +4813,35 @@ CAN,Canada,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.184713
 CAN,Canada,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.0022142848467
 CAN,Canada,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.2468730483551
 CAN,Canada,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.3125232360217
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.6238821909774
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.4510137612583
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,16.5181627003671
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,16.4883744519507
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,16.6743171279066
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,16.6309858139305
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,17.3324417847773
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,17.6748994586018
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,18.0881846743222
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,18.7845180174361
-B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,18.7163218522733
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.7817379807388
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.3203420494501
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,16.6042887076085
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,16.5191033043512
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,16.7360662355155
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,16.7160582547443
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,17.445028842207
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,17.8185700711966
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,18.0876494650169
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,18.7840472911927
+B8,Central Europe and the Baltics,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,18.7164084559577
 CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,24.7344421687689
 CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,24.8415841892631
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,25.0144267929987
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,25.0144267929833
 CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,25.9806695043084
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,26.621932558827
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,25.5809804288007
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,26.2594662949297
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,27.34341880328
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,27.5998559245177
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,27.5237594259275
-CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,28.3889960582852
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,4.39176108503939
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,4.45628837754571
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,4.64273807378768
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,4.29843767661889
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,4.98803207350562
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,5.63141765322206
-CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,5.40632810211422
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,26.6219325587929
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,25.5809804287911
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,26.2594662949595
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,27.3434188033227
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,27.5998559245649
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,27.5237594259406
+CHN,China,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,28.3889960582567
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,4.47694658305593
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,4.56993490845667
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,4.59746671679086
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,4.29106506841358
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,4.98794971473787
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,5.63162721845887
+CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,5.40621387684635
 CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,5.29758788521149
 CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,4.89209027649162
 CYP,Cyprus,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,4.57051335723455
@@ -4856,20 +4857,20 @@ CZE,Czechia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,22.30603
 CZE,Czechia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,23.1824532218752
 CZE,Czechia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,23.7610958428917
 CZE,Czechia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,23.7339506123741
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,17.613151047784
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,18.0067082931968
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,18.9402532641593
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.3217735042199
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.5726195842861
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,18.52749571104
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,19.3094694228334
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.8054472442
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,20.092676209306
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,20.4130244960425
-DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,20.1379643216943
-DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,18.7369141237837
-DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,17.8578664866005
-DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,16.3542735783544
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,17.3806270158575
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,18.0799372683465
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,18.6198832883267
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.2461109601235
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.4359926637922
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,18.4043914459969
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,19.2030087445856
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.7142219568884
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,20.0166175512424
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,20.3505914436467
+DEU,Germany,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,20.0875188660037
+DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,18.4018526432027
+DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,17.298017949487
+DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.661632909567
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,12.8241154699449
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,12.5543797574878
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,12.8371087335606
@@ -4878,27 +4879,28 @@ DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,13.00432
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,13.0145483841175
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,12.9401692109791
 DNK,Denmark,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,12.484534308925
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,22.301573671525
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,22.2313717795182
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,22.3041214536853
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,23.0494593158184
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,23.5923179389574
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,22.7454155016945
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,22.9783127108291
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,23.7309936543058
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,23.7043783019205
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,23.5009319081513
-Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,23.9685668946526
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.6830152475996
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,17.0711527954684
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.4278061640569
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.9026720908286
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.1763164881065
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.4907882705647
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,17.0346833981965
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,15.7461893829633
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.9410125486302
-7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,15.4866433577789
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,22.3210070771081
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,22.2345212941125
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,22.2973787325193
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,23.0530216121247
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,23.5908057908496
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,22.7394460255173
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,22.9741388653174
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,23.7247912098734
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,23.6990411908317
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,23.4953511596999
+Z4,East Asia & Pacific,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,23.9623299825852
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.1404020811661
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.7124076359355
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,17.028989395887
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.3883906945899
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.860414354232
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.1471421817939
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.4681748224108
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,17.013525527997
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.4197897063414
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.9431661031748
+7E,Europe & Central Asia (excluding high income),NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,15.4893115223666
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.4989288825664
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.8934615296088
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.0639098410698
@@ -4910,21 +4912,21 @@ EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.3508895
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.59352061052
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.8413264929505
 EGY,Egypt,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,16.6974467040386
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.1124575789103
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.0871545572487
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.599509307465
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.7490873117393
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.5905242422512
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.4054419690215
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.6828711656206
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.9009094676248
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.9933847876983
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.0181705680704
-XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.9591036460031
-EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,10.7814433677293
-EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.8342118439629
-EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,11.4121180604126
-EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,11.9959443459942
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.0736844331641
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.2267315963247
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.5676698820679
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.7273824769147
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.5552529181224
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.371581814797
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.6576354182366
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.880689555254
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.976285950396
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.0028028104312
+XC,Euro area,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.9452285317607
+EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,10.7160576637243
+EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,11.1225361835471
+EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,11.4268448431807
+EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,11.9492376373545
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,13.0310279238311
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,12.5917858133422
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,12.8803241268467
@@ -4932,10 +4934,10 @@ EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,13.21384
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,13.3408912828564
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,13.6104762733574
 EST,Estonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,13.6547460994623
-FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.2406529564814
-FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.2311580366169
-FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.4759253493526
-FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.7551618539463
+FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.1793507770164
+FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.1987535804687
+FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.458357013218
+FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.7090213762238
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.9402646685212
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.5232182818852
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.7120972002113
@@ -4943,9 +4945,9 @@ FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.79010
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,15.3743113223501
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,14.7475627790114
 FIN,Finland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.8411928141889
-FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.48622447878377
-FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.56647520690692
-FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,9.7687049703675
+FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.44825872361663
+FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.1623065291986
+FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.1336200410865
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.3013624882498
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.09582515832787
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,9.24566710385932
@@ -4954,18 +4956,19 @@ FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.8862052
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.0100515756887
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.1652320223789
 FRA,France,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.3199116417468
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,7.67758788970943
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,7.9734900624048
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,8.22392851588786
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,7.9613351523025
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,8.73281920838765
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,9.08180842652208
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.98151366135499
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.01545847936897
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,9.04234267998333
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,9.13168940843145
-GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,9.38451755587091
-HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,0.934373569312056
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,7.66565262888911
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,7.80684693368216
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,7.85863884565251
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,7.44666520248715
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,8.32592107412102
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.70354533808003
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.58041744553517
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,8.63392719818374
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.71480824387251
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,8.89055428158001
+GBR,United Kingdom,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,9.18202932210771
+HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,0.979986143490849
+HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,0.934183496384464
 HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,0.946125901898893
 HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,0.946911306187926
 HKG,Hong Kong,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,0.912665495804877
@@ -4997,10 +5000,10 @@ IDN,Indonesia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.863
 IDN,Indonesia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,20.1600223614347
 IDN,Indonesia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,20.5229746805052
 IDN,Indonesia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,20.9857874310206
-IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.4710550684648
-IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.1392199491326
-IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.312843875072
-IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.3327202623974
+IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.5234340415156
+IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.1600524772311
+IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.2738094535561
+IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.3049903740366
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.3770288531286
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.1204853576923
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,13.4558075633394
@@ -5008,28 +5011,28 @@ IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.8815306
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,15.0182387501718
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.1622371332529
 IND,India,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,15.5838545863713
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,33.9251253320699
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,29.5649973541217
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,29.804552619598
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,37.0980377487837
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,34.3142984743754
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,33.6151990544761
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,31.9303074064122
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,32.7799541366431
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,32.1593567756814
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,32.6267738894039
-IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,34.8913217286457
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,8.52943135348809
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,8.77060035311677
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,8.46285097357985
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.85678509406482
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.90135217319111
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.84142609706846
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.37833056368743
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.01062785294528
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.7560800924576
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,9.46751855144686
-ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.7018863415539
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,35.9660346445258
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,29.1946713894444
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,29.7998181047859
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,37.1655020443044
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,34.2570153541885
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,33.5815658089573
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,31.9444997950967
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,32.7991156319
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,32.1732375548527
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,32.6418752427707
+IRL,Ireland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,34.9115174442194
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,8.55426499900611
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,8.81239397105005
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,8.41057617622897
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.85806362324359
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.90170963587665
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.84191309894824
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.38079954072894
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.0131614310986
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.75966109196286
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,9.4708462627663
+ISL,Iceland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.7048134617747
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,11.2422190872096
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,11.4833400691841
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,12.0735689690971
@@ -5040,18 +5043,18 @@ ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,11.678065
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,11.5023862456544
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,12.0961436457446
 ISR,Israel,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,12.9237212257425
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.0015896468486
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.0837463156744
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.4675191310732
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.3822538780623
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.365300568128
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.477256120151
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.8032822287955
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.9480712750382
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.8167748451842
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,14.6638600182643
-ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.2623447666015
-KAZ,Kazakhstan,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.7057395365451
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.9555331616632
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.9726360965219
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.4570482380666
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.3353019370614
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.3519045347225
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.4465651856199
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.789695702084
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.9430312052626
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.8124277195399
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,14.6502042911483
+ITA,Italy,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.2422776100752
+KAZ,Kazakhstan,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.9238838553495
 KAZ,Kazakhstan,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,12.3935343078141
 KAZ,Kazakhstan,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,12.2881884103734
 KAZ,Kazakhstan,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.4242966658263
@@ -5084,41 +5087,41 @@ KWT,Kuwait,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,7.4277287
 KWT,Kuwait,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,7.50147665024303
 KWT,Kuwait,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,7.20205740085411
 KWT,Kuwait,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,6.97750997601227
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,17.0929478063533
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,17.6691096950971
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,18.5299245300088
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.7297907654589
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.045765870347
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.3200049478235
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.7379506737072
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.8539941843658
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.612628795688
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.9801918671071
-ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.140747169759
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.1337787777326
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.5801958562688
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.9212599140371
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,16.1675970699657
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.9096094644243
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.4605506017385
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.0026233552419
-LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.5154267145228
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,17.1343197570739
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,17.6595383016024
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,18.520761307804
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,18.7323555366102
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,18.0465383244468
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.3211628864818
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.7388908348194
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.8549343587486
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.6122732418517
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.9803397318453
+ZJ,Latin America & Caribbean,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.1405068481536
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.0019729372938
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.3711697413808
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.02737157755
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.5551575288512
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.783971559094
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.6370729021825
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,16.0369738854931
+LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.5962382302853
 LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.7118510614104
 LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.8071638901065
 LTU,Lithuania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.2400398133433
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.98783764028374
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.94941789051242
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.8817509638317
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,11.9852535721668
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,12.8481117405741
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,11.4825724036882
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,11.022531503956
-LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.9412550358406
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.84421897651539
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.114484016971
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.6404679548669
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,11.8334505195304
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,12.8522719177808
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,11.4871610827988
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,11.0253472239842
+LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.9461212844907
 LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.8745823136205
 LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.5392671306849
 LVA,Latvia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.8460810091263
-MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,0.646694838514941
-MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,0.761339914760372
+MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,0.64763152260161
+MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,0.761341984164304
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,0.939023177161047
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,0.836320191158901
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,0.832821690994435
@@ -5127,9 +5130,9 @@ MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,0.54070588
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,0.573468356437213
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,0.596667009738607
 MAC,Macao,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,0.572106930770324
-MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.931928471929
-MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.2654153716279
-MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.7918531548633
+MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.4120367329167
+MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.2707626617382
+MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.6762596465484
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,16.0498493107438
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.2356757950841
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.177396164956
@@ -5138,38 +5141,32 @@ MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.87035
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.5941970328011
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,14.7595291382492
 MAR,Morocco,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.984152955286
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,19.9756958186854
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,20.130560879445
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,20.4651290537164
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,21.48647019504
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,20.8358358617373
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,20.1842735695707
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,19.8877542722301
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,19.9925555648823
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,20.1066248625762
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,20.4621348013098
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,21.4864702018138
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,20.835835862518
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,20.184273576198
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,19.8877542634549
 MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,20.1893656987831
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,20.1618224119644
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,19.8687757882998
-MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,19.8234213947421
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.3259817547902
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.3415421040452
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.3858402853367
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.1851623117228
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,13.4832646738274
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,13.2972746832417
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,13.3941499935757
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,13.3473954345583
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,12.6025309574733
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,12.2889398868518
-MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.7603595286911
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.2271110587085
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.6408397379543
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.8124666729684
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,13.8794073426992
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,13.024508491894
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,11.909414486844
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,11.4157626038522
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,11.3036687908394
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,11.4827708677815
-XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.5907826239902
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,20.1618224216977
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,19.8687757969771
+MEX,Mexico,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,19.8234213916493
+MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,12.6025415597351
+MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,12.2889427793643
+MKD,North Macedonia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.7603675238743
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.1995679795915
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.3420867237585
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.6527229377704
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.9950307869723
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.0095863037557
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,13.1536260834779
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,12.0208577954323
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,11.5140068220349
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,11.3763836010126
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,11.5414255869003
+XQ,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.6561862645307
+MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,3.51050780245266
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,3.33152441474333
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,2.89540731212438
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,3.75094763869843
@@ -5180,9 +5177,9 @@ MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,3.744
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,3.50658295739726
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,3.4688127734049
 MNE,Montenegro,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,3.55279003805122
-MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,22.0956661217124
-MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,22.5003191935602
-MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,23.020233887779
+MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,22.0755406765845
+MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,22.49375975386
+MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,23.007581060907
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,23.3383196840342
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,23.363165635524
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,22.2320858423886
@@ -5191,8 +5188,8 @@ MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,21.5281
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,21.8461950799461
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,21.7969397965457
 MYS,Malaysia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,22.2933324025137
-NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,10.0816646290076
-NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.0764749991752
+NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,10.1581354184553
+NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.4865985445442
 NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.4715307489623
 NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,10.3475478456863
 NLD,Netherlands,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,10.7549772867478
@@ -5222,9 +5219,9 @@ NZL,New Zealand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.95
 NZL,New Zealand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.1999539070643
 NZL,New Zealand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.0904318998066
 NZL,New Zealand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.2800879984655
-OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.38083990233894
-OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.0021187664263
-OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,9.3490459545157
+OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.00474594778493
+OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,10.0081756708902
+OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,9.34904587583391
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,10.5205216106671
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.40969740290684
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.35606019076856
@@ -5233,19 +5230,19 @@ OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,9.091064120
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.4951784209409
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,7.91428670336137
 OMN,Oman,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,8.91611568746014
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.3303438116652
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.6722332808061
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,16.2303262947388
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,17.2293794131524
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,17.6400846961045
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.6581790478661
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,18.516454400296
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.0982471668147
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,19.5002020558133
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,19.5903031993868
-PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,19.9280223742627
-POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.0456983931731
-POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,16.0769928111431
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.3303426087922
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.6722317366003
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,16.2303279038124
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,17.2293782772651
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,17.6400859859456
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,17.6581786087393
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,18.5164533637725
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.0982464458349
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,19.5001996478636
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,19.5903010900928
+PHL,Philippines,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,19.9280243330594
+POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.8540606641375
+POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.3997063929968
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,17.4578672165103
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,17.6513214118709
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,17.3006156636927
@@ -5255,32 +5252,32 @@ POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.485106
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.8858634359557
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,18.2752041844413
 POL,Poland,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.6693391336256
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,7.87893000202641
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,8.18036559839047
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,8.66470474736787
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.28538916332181
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,8.76190774011637
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,7.91126040626678
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.33357267713641
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,8.23742387263655
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.04717029814568
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,8.47608042005157
-QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,8.91552530998815
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,11.8243279382139
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.1961348200611
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.8755293574211
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.822743326618
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.710445243797
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.9165222191834
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,17.2425919406663
-ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,19.069928394043
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,7.87923239129813
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,8.46635797596065
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,8.81622692295552
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.62148559790763
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.07706869751511
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,8.18877946593197
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,8.33357256291015
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,8.23742386884899
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,8.0471702938725
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,8.47608042567791
+QAT,Qatar,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,8.91552531014747
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.1996341836232
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.8115891495477
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.4189529121232
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.2161543297476
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,16.1610254235234
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,16.459042963092
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,17.9962956432553
+ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,20.0246475874838
 ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,19.8307791051555
 ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,20.1242845144537
 ROU,Romania,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,20.2080251087435
-RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.6558110636678
-RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.264172378933
-RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,12.9579365446141
-RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.1487193587336
+RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,13.6558110636433
+RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.264172378943
+RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,12.9579365446196
+RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.1487193587577
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,13.1326683991037
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,13.4028136833178
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,12.9692072844848
@@ -5288,10 +5285,10 @@ RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,12.819883
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,12.3127721301087
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,11.700279102879
 RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,12.3830188656764
-8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.3423728725043
-8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.0370464660276
-8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.2677931176332
-8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.3536880986512
+8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.3973299490375
+8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.0552848310946
+8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,14.2317066311547
+8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.3282138556848
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,15.1125118807787
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.8194577691013
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,14.2359669342608
@@ -5299,7 +5296,7 @@ RUS,Russia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,12.383018
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,15.3745900479891
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,15.5807747717997
 8S,South Asia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,15.5680899662719
-SAU,Saudi Arabia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.8166504334519
+SAU,Saudi Arabia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.9678631777094
 SAU,Saudi Arabia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,16.1043055665414
 SAU,Saudi Arabia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.8916802507302
 SAU,Saudi Arabia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.1155743681524
@@ -5321,8 +5318,9 @@ SGP,Singapore,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,20.614
 SGP,Singapore,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,18.4782631524341
 SGP,Singapore,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,17.3698773941449
 SGP,Singapore,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,18.0893298548734
-SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,12.6868258020276
-SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.290562042008
+SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.2352326268248
+SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,12.6684581369719
+SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.2800122014244
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,14.8395402509133
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.4741898752194
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,14.8459192821502
@@ -5331,19 +5329,19 @@ SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.908467
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,17.6965113987748
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,17.7523192064361
 SRB,Serbia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.808446227027
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.6201816705469
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.93313080852905
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.2094736455559
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,10.1244337906539
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,10.0176152576125
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,9.66473400141738
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,10.0741880701407
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.4416541205444
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.3463187442025
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.279440552609
-ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.2437197592267
-SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.4529549976796
-SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,13.0688641772728
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,9.38664527049081
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.70433777924289
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,9.94344283202991
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,9.92819962833451
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,9.84366738467474
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,9.49674230765024
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,9.90021835842725
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.2011861769778
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.2098163532928
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.1141666285166
+ZG,Sub-Saharan Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,10.1125177488696
+SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.3141341083562
+SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,12.6948634021927
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,13.3941389054248
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,13.686213930746
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,12.8992240335489
@@ -5353,7 +5351,7 @@ SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,13.427917
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,13.3499842845446
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,13.5121304151952
 SWE,Sweden,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,13.7574995225643
-THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,23.7436075360911
+THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,23.7515270083876
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,24.2392268675556
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,24.9848484402188
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,27.0303300560283
@@ -5364,8 +5362,9 @@ THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,26.7128
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,27.0148154805347
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,27.1442393688371
 THA,Thailand,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,27.3740711959416
-TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.7948868494485
-TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.1735279542762
+TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.3199716153554
+TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.5668481045362
+TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.2342289657235
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.6275077181244
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,14.4468111955945
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,13.6939016134445
@@ -5374,7 +5373,8 @@ TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,14.51690
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,14.2010459605045
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,13.8091385069721
 TUN,Tunisia,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,14.0105698969513
-TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,16.8424801408013
+TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.5822371236284
+TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,16.8689976692749
 TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,19.4686514459728
 TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,21.8019507331825
 TUR,Türkiye,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,22.1239158921094
@@ -5395,17 +5395,20 @@ UGA,Uganda,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,15.779355
 UGA,Uganda,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,15.5229960881974
 UGA,Uganda,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.2297475967432
 UGA,Uganda,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,17.6085476770624
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,10.5250313827085
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,10.4725237062381
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,10.9764075104612
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,11.2802494089516
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,11.1814907295506
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,11.1581029329942
-USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.6055807430427
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,9.88312756909487
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,10.1573747307635
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,10.2513512577849
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,10.1882583171079
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,10.1034461254568
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,10.5307887443917
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,10.9336927873026
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,10.7295485206022
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,10.7965934221552
+USA,United States,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,11.2686409344533
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,24.5280159649268
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,24.3330816740279
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,24.1127941421439
-VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,24.6563821395791
+VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,24.6563821395793
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,24.4593726835115
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,23.9472430412931
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,23.7867165015145
@@ -5413,25 +5416,25 @@ VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,23.36716
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,22.6271239749306
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,21.4882532002034
 VNM,Vietnam,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,20.9600916821922
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,14.8720344202053
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,14.8854431636487
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.2465175130439
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.7099984104883
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,16.3553808124352
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.9082177582571
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,15.9690657926037
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.382816153437
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.2514915858743
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.2042384591368
-1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,16.3769271539914
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,12.2545108718651
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,12.7973009661441
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,12.9800055529093
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,12.4454055010392
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,12.0775538850278
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,11.725046778088
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,12.4008912661528
-ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,12.4570332833175
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,15.1446822710871
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,15.1865275224462
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,15.496087274228
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,15.8602317678217
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,16.250830220205
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,15.7939989296857
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,15.8385154693995
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,16.279552234239
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,16.1364225042453
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,16.1001428443093
+1W,World,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,16.2809915266058
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2025,11.4448220130122
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2024,11.9792579182851
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2023,12.1453663977773
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2022,11.8805128106527
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2021,11.5477735050062
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2020,11.1912907332503
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2019,11.8183750532885
+ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2018,11.9477116982546
 ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2017,12.5127045016941
 ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2016,12.4836443520042
 ZAF,South Africa,NV.IND.MANF.ZS,"Manufacturing, value added (% of GDP)",2015,12.5179444713924
