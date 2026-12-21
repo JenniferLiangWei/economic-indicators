@@ -34,8 +34,6 @@ jobs:
 
       - name: Fetch indicators
         run: python fetch_indicators.py
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
 
       - name: Commit updated data
         run: |

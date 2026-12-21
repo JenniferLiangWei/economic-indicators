@@ -19,12 +19,11 @@ Power BI report *Economic Indicators* (KONE FP&A).
 | `freshness.csv` | One row per indicator: status, rows, countries, latest period, months behind |
 | `fetch_log.txt` | Log of the latest run |
 
-## Sources (all public; only FRED needs a free API key)
+## Sources (all public, no API key)
 | Source | Indicators | Typical lag |
 |---|---|---|
 | Eurostat | Building permits (total / residential / non-residential), construction production, construction / industrial / consumer confidence, ESI, industrial production, unemployment, house prices, construction cost | 0-2 months |
 | OECD | Composite Leading Indicator, business confidence, consumer confidence (incl. China, India, US) | ~1 month |
-| FRED | US housing starts, building permits, construction spending, 10-year yield, PPI iron & steel; copper, aluminium, iron ore, Brent prices. Uses the official API with the repository secret `FRED_API_KEY` (free key: fred.stlouisfed.org > My Account > API Keys); the keyless CSV link returns HTTP 403 to GitHub runners since 2026-12-19 | 1-2 months |
 | ECB | Main refinancing rate (monthly, forward-filled) | current |
 | IMF WEO | GDP growth, inflation, debt, current account, unemployment (with forecasts) | twice a year |
 | World Bank WDI | Annual macro indicators | annual |

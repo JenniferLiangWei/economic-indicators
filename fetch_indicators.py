@@ -10,7 +10,6 @@
 #   imf            IMF World Economic Outlook via DataMapper API (annual + forecasts)
 #   eurostat       Eurostat dissemination API (monthly / quarterly, ~1-2 month lag)
 #   oecd           OECD SDMX API (monthly, ~1 month lag)
-#   fred           FRED official API (secret FRED_API_KEY; keyless CSV fallback)
 #   ecb            ECB Data Portal API (policy rate, forward-filled monthly)
 #   dbnomics       DBnomics mirror - only for series with no direct free source
 #
@@ -160,18 +159,6 @@ INDICATORS = [
     {"backend":"oecd","freq":"monthly","name":"Consumer confidence indicator (OECD)",
      "flow":"OECD.SDD.STES,DSD_STES@DF_CLI,","key":".M.CCICP...AA...H","max_lag":3},
 
-    # --- FRED: US construction & rates ---
-    {"backend":"fred","freq":"monthly","name":"US housing starts (thousand units, SAAR)","fred_id":"HOUST","country":"USA","max_lag":3},
-    {"backend":"fred","freq":"monthly","name":"US building permits (thousand units, SAAR)","fred_id":"PERMIT","country":"USA","max_lag":3},
-    {"backend":"fred","freq":"monthly","name":"US construction spending (USD millions, SAAR)","fred_id":"TTLCONS","country":"USA","max_lag":4},
-    {"backend":"fred","freq":"monthly","name":"US 10-year Treasury yield (%)","fred_id":"GS10","country":"USA","max_lag":2},
-    {"backend":"fred","freq":"monthly","name":"US PPI iron and steel (index 1982=100)","fred_id":"WPU101","country":"USA","max_lag":3},
-    # --- FRED (IMF primary commodity prices): KONE material-cost drivers ---
-    {"backend":"fred","freq":"monthly","name":"Copper price (USD per tonne)","fred_id":"PCOPPUSDM","country":"WLD","max_lag":4},
-    {"backend":"fred","freq":"monthly","name":"Aluminium price (USD per tonne)","fred_id":"PALUMUSDM","country":"WLD","max_lag":4},
-    {"backend":"fred","freq":"monthly","name":"Iron ore price (USD per dry tonne)","fred_id":"PIORECRUSDM","country":"WLD","max_lag":4},
-    {"backend":"fred","freq":"monthly","name":"Brent crude oil price (USD per barrel)","fred_id":"POILBREUSDM","country":"WLD","max_lag":4},
-
     # --- ECB direct ---
     {"backend":"ecb","freq":"monthly","name":"ECB main refinancing rate","key":"FM/B.U2.EUR.4F.KR.MRR_FR.LEV","max_lag":1},
 
@@ -191,7 +178,7 @@ INDICATORS = [
 ]
 DEFAULT_MAX_LAG = {"worldbank_gem": 6}
 SOURCE_LABEL = {"worldbank":"World Bank WDI","worldbank_gem":"World Bank GEM","imf":"IMF WEO",
-                "eurostat":"Eurostat","oecd":"OECD","fred":"FRED","ecb":"ECB","dbnomics":"DBnomics"}
+                "eurostat":"Eurostat","oecd":"OECD","ecb":"ECB","dbnomics":"DBnomics"}
 # =============================================================================
 
 ANNUAL_FIELDS   = ["Country Code","Country Name","Indicator Code","Indicator Name","Year","Value"]
@@ -379,34 +366,6 @@ def fetch_oecd(ind):
 def _country_label(code):
     return canon_country(code) or (code, {"WLD":"World"}.get(code, code))
 
-def fetch_fred(ind):
-    sid = ind["fred_id"]
-    cc, cn = _country_label(ind["country"])
-    key = os.environ.get("FRED_API_KEY", "").strip()
-    if key:
-        # Official API (keyless fredgraph.csv returns HTTP 403 to CI runners since 2026-12-19).
-        url = ("https://api.stlouisfed.org/fred/series/observations"
-               f"?series_id={sid}&observation_start={START_YEAR}-01-01&file_type=json&api_key={key}")
-        try:
-            obs = http_get(url).json().get("observations", [])
-        except FetchError as ex:
-            raise FetchError(str(ex).replace(key, "***")) from None
-        rows = ([o.get("date"), o.get("value")] for o in obs)
-    else:
-        r = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={START_YEAR}-01-01")
-        rows = csv.reader(io.StringIO(r.text))
-        next(rows, None)
-    pts = []
-    for row in rows:
-        if len(row) < 2:
-            continue
-        v = to_float(row[1])
-        y, m = parse_period(row[0])
-        if v is None or y is None or y < START_YEAR:
-            continue
-        pts.append((cc, cn, f"FRED.{sid}", y, m, v))
-    return pts
-
 def fetch_ecb(ind):
     """Policy rate (published on change dates) -> month-end level, forward-filled to today."""
     r = http_get(f"https://data-api.ecb.europa.eu/service/data/{ind['key']}?format=csvdata")
@@ -448,7 +407,7 @@ def fetch_dbnomics(ind):
     return pts
 
 FETCHERS = {"worldbank":fetch_worldbank, "worldbank_gem":fetch_worldbank_gem, "imf":fetch_imf,
-            "eurostat":fetch_eurostat, "oecd":fetch_oecd, "fred":fetch_fred, "ecb":fetch_ecb,
+            "eurostat":fetch_eurostat, "oecd":fetch_oecd, "ecb":fetch_ecb,
             "dbnomics":fetch_dbnomics}
 
 # ------------------------------ output helpers -------------------------------
