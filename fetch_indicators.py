@@ -10,7 +10,7 @@
 #   imf            IMF World Economic Outlook via DataMapper API (annual + forecasts)
 #   eurostat       Eurostat dissemination API (monthly / quarterly, ~1-2 month lag)
 #   oecd           OECD SDMX API (monthly, ~1 month lag)
-#   fred           FRED public CSV (US activity + global commodity prices)
+#   fred           FRED official API (secret FRED_API_KEY; keyless CSV fallback)
 #   ecb            ECB Data Portal API (policy rate, forward-filled monthly)
 #   dbnomics       DBnomics mirror - only for series with no direct free source
 #
@@ -381,11 +381,22 @@ def _country_label(code):
 
 def fetch_fred(ind):
     sid = ind["fred_id"]
-    r = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={START_YEAR}-01-01")
     cc, cn = _country_label(ind["country"])
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        # Official API (keyless fredgraph.csv returns HTTP 403 to CI runners since 2026-12-19).
+        url = ("https://api.stlouisfed.org/fred/series/observations"
+               f"?series_id={sid}&observation_start={START_YEAR}-01-01&file_type=json&api_key={key}")
+        try:
+            obs = http_get(url).json().get("observations", [])
+        except FetchError as ex:
+            raise FetchError(str(ex).replace(key, "***")) from None
+        rows = ([o.get("date"), o.get("value")] for o in obs)
+    else:
+        r = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={START_YEAR}-01-01")
+        rows = csv.reader(io.StringIO(r.text))
+        next(rows, None)
     pts = []
-    rows = csv.reader(io.StringIO(r.text))
-    next(rows, None)
     for row in rows:
         if len(row) < 2:
             continue
