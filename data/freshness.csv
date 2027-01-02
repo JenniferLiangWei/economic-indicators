@@ -1,43 +1,43 @@
 Indicator Name,Source,Frequency,Status,Rows,Countries,Latest Period,Months Behind,Max Expected Lag (months),Message,Checked At (UTC)
-GDP growth (annual %),World Bank WDI,annual,OK,704,64,2025,,,,2027-01-01 22:23
-"Inflation, consumer prices (annual %)",World Bank WDI,annual,OK,702,64,2025,,,,2027-01-01 22:23
-Real interest rate (%),World Bank WDI,annual,OK,303,34,2025,,,,2027-01-01 22:23
-Lending interest rate (%),World Bank WDI,annual,OK,303,34,2025,,,,2027-01-01 22:23
-"Inflation, GDP deflator (annual %)",World Bank WDI,annual,OK,704,64,2025,,,,2027-01-01 22:23
-Exports of goods and services (% of GDP),World Bank WDI,annual,OK,697,64,2025,,,,2027-01-01 22:23
-Urban population (% of total),World Bank WDI,annual,OK,704,64,2025,,,,2027-01-01 22:23
-"Manufacturing, value added (annual % growth)",World Bank WDI,annual,OK,645,59,2025,,,,2027-01-01 22:23
-"Manufacturing, value added (% of GDP)",World Bank WDI,annual,OK,677,63,2025,,,,2027-01-01 22:23
-Gross capital formation (% of GDP),World Bank WDI,annual,OK,686,63,2025,,,,2027-01-01 22:23
-Domestic credit to private sector (% of GDP),World Bank WDI,annual,OK,627,63,2025,,,,2027-01-01 22:23
-"Logistics Performance Index, overall",World Bank WDI,annual,OK,185,63,2022,,,,2027-01-01 22:23
-Real GDP growth (IMF WEO),IMF WEO,annual,OK,952,56,2031,,,,2027-01-01 22:23
-"Inflation, avg consumer prices (IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-01 22:23
-"Government gross debt (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-01 22:23
-"Current account balance (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-01 22:23
-Unemployment rate (IMF WEO),IMF WEO,annual,OK,804,49,2031,,,,2027-01-01 22:23
-"Building permits (m2 floor area, SA)",Eurostat,monthly,OK,1780,13,2026M10,3,5,,2027-01-01 22:23
-"Building permits, residential (m2 floor area, SA)",Eurostat,monthly,OK,1837,13,2026M11,2,5,,2027-01-01 22:23
-"Building permits, non-residential (m2 floor area, SA)",Eurostat,monthly,OK,1837,13,2026M11,2,5,,2027-01-01 22:23
-Construction production index,Eurostat,monthly,OK,2531,18,2026M10,3,4,,2027-01-01 22:23
-Construction confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-01 22:23
-Economic Sentiment Indicator (ESI),Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-01 22:23
-Industrial confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-01 22:23
-Consumer confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-01 22:23
-"Industrial production index (EU, SA)",Eurostat,monthly,OK,3550,25,2026M10,3,4,,2027-01-01 22:23
-"Unemployment rate (monthly, SA)",Eurostat,monthly,OK,3479,25,2026M11,2,4,,2027-01-01 22:23
-House price index,Eurostat,quarterly,OK,1075,24,2026M06,7,8,,2027-01-01 22:23
-Construction cost index (new residential),Eurostat,quarterly,OK,933,21,2026M09,4,7,,2027-01-01 22:23
-OECD Composite Leading Indicator (CLI),OECD,monthly,OK,2145,15,2026M11,2,3,,2027-01-01 22:23
-Business confidence indicator (OECD),OECD,monthly,OK,5066,36,2026M11,2,3,,2027-01-01 22:23
-Consumer confidence indicator (OECD),OECD,monthly,OK,4665,33,2026M11,2,3,,2027-01-01 22:23
-ECB main refinancing rate,ECB,monthly,OK,145,1,2027M01,0,1,,2027-01-01 22:23
-ISM Manufacturing PMI (US),DBnomics,monthly,STALE,68,1,2025M12,13,3,latest is 13 months old (expected <= 3),2027-01-01 22:23
-"CPI inflation, % YoY",World Bank GEM,monthly,OK,6961,51,2026M08,5,6,,2027-01-01 22:23
-Industrial Production Index,World Bank GEM,monthly,OK,6323,53,2026M07,6,6,,2027-01-01 22:23
-"Merchandise Exports (USD, NSA)",World Bank GEM,monthly,OK,7594,58,2026M07,6,6,,2027-01-01 22:23
-"Merchandise Imports (USD, NSA)",World Bank GEM,monthly,OK,7498,58,2026M07,6,6,,2027-01-01 22:23
-Retail Sales Volume Index (SA),World Bank GEM,monthly,OK,3038,22,2026M07,6,6,,2027-01-01 22:23
-Real Effective Exchange Rate Index,World Bank GEM,monthly,STALE,4780,50,2024M10,27,6,latest is 27 months old (expected <= 6),2027-01-01 22:23
-Terms of Trade Index,World Bank GEM,monthly,OK,4060,35,2026M07,6,6,,2027-01-01 22:23
-Total International Reserves (USD millions),World Bank GEM,monthly,OK,6897,58,2026M07,6,6,,2027-01-01 22:23
+GDP growth (annual %),World Bank WDI,annual,OK,704,64,2025,,,,2027-01-02 12:31
+"Inflation, consumer prices (annual %)",World Bank WDI,annual,OK,702,64,2025,,,,2027-01-02 12:31
+Real interest rate (%),World Bank WDI,annual,OK,303,34,2025,,,,2027-01-02 12:31
+Lending interest rate (%),World Bank WDI,annual,OK,303,34,2025,,,,2027-01-02 12:31
+"Inflation, GDP deflator (annual %)",World Bank WDI,annual,OK,704,64,2025,,,,2027-01-02 12:31
+Exports of goods and services (% of GDP),World Bank WDI,annual,OK,697,64,2025,,,,2027-01-02 12:31
+Urban population (% of total),World Bank WDI,annual,OK,704,64,2025,,,,2027-01-02 12:31
+"Manufacturing, value added (annual % growth)",World Bank WDI,annual,OK,645,59,2025,,,,2027-01-02 12:31
+"Manufacturing, value added (% of GDP)",World Bank WDI,annual,OK,677,63,2025,,,,2027-01-02 12:31
+Gross capital formation (% of GDP),World Bank WDI,annual,OK,686,63,2025,,,,2027-01-02 12:31
+Domestic credit to private sector (% of GDP),World Bank WDI,annual,OK,627,63,2025,,,,2027-01-02 12:31
+"Logistics Performance Index, overall",World Bank WDI,annual,OK,185,63,2022,,,,2027-01-02 12:31
+Real GDP growth (IMF WEO),IMF WEO,annual,OK,952,56,2031,,,,2027-01-02 12:31
+"Inflation, avg consumer prices (IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-02 12:31
+"Government gross debt (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-02 12:31
+"Current account balance (% of GDP, IMF WEO)",IMF WEO,annual,OK,952,56,2031,,,,2027-01-02 12:31
+Unemployment rate (IMF WEO),IMF WEO,annual,OK,804,49,2031,,,,2027-01-02 12:31
+"Building permits (m2 floor area, SA)",Eurostat,monthly,OK,1780,13,2026M10,3,5,,2027-01-02 12:31
+"Building permits, residential (m2 floor area, SA)",Eurostat,monthly,OK,1837,13,2026M11,2,5,,2027-01-02 12:31
+"Building permits, non-residential (m2 floor area, SA)",Eurostat,monthly,OK,1837,13,2026M11,2,5,,2027-01-02 12:31
+Construction production index,Eurostat,monthly,OK,2531,18,2026M10,3,4,,2027-01-02 12:31
+Construction confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-02 12:31
+Economic Sentiment Indicator (ESI),Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-02 12:31
+Industrial confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-02 12:31
+Consumer confidence indicator,Eurostat,monthly,OK,3420,24,2026M11,2,2,,2027-01-02 12:31
+"Industrial production index (EU, SA)",Eurostat,monthly,OK,3550,25,2026M10,3,4,,2027-01-02 12:31
+"Unemployment rate (monthly, SA)",Eurostat,monthly,OK,3479,25,2026M11,2,4,,2027-01-02 12:31
+House price index,Eurostat,quarterly,OK,1075,24,2026M06,7,8,,2027-01-02 12:31
+Construction cost index (new residential),Eurostat,quarterly,OK,933,21,2026M09,4,7,,2027-01-02 12:31
+OECD Composite Leading Indicator (CLI),OECD,monthly,OK,2145,15,2026M11,2,3,,2027-01-02 12:31
+Business confidence indicator (OECD),OECD,monthly,OK,5066,36,2026M11,2,3,,2027-01-02 12:31
+Consumer confidence indicator (OECD),OECD,monthly,OK,4665,33,2026M11,2,3,,2027-01-02 12:31
+ECB main refinancing rate,ECB,monthly,OK,145,1,2027M01,0,1,,2027-01-02 12:31
+ISM Manufacturing PMI (US),DBnomics,monthly,STALE,68,1,2025M12,13,3,latest is 13 months old (expected <= 3),2027-01-02 12:31
+"CPI inflation, % YoY",World Bank GEM,monthly,OK,6961,51,2026M08,5,6,,2027-01-02 12:31
+Industrial Production Index,World Bank GEM,monthly,OK,6323,53,2026M07,6,6,,2027-01-02 12:31
+"Merchandise Exports (USD, NSA)",World Bank GEM,monthly,OK,7594,58,2026M07,6,6,,2027-01-02 12:31
+"Merchandise Imports (USD, NSA)",World Bank GEM,monthly,OK,7498,58,2026M07,6,6,,2027-01-02 12:31
+Retail Sales Volume Index (SA),World Bank GEM,monthly,OK,3038,22,2026M07,6,6,,2027-01-02 12:31
+Real Effective Exchange Rate Index,World Bank GEM,monthly,STALE,4780,50,2024M10,27,6,latest is 27 months old (expected <= 6),2027-01-02 12:31
+Terms of Trade Index,World Bank GEM,monthly,OK,4060,35,2026M07,6,6,,2027-01-02 12:31
+Total International Reserves (USD millions),World Bank GEM,monthly,OK,6897,58,2026M07,6,6,,2027-01-02 12:31
